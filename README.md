@@ -2,11 +2,14 @@
 
 Резюме (Backend Developer: Java / Kotlin / Rust / Python).
 
-- PDF: [cv/main.pdf](cv/main.pdf)
+- PDF: [me.pdf](me.pdf)
 - Исходник (Typst): [cv/main.typ](cv/main.typ)
+
+[![CV preview](docs/preview.png)](me.pdf)
 
 ## Сборка
 
 ```sh
-typst compile cv/main.typ cv/main.pdf
+typst compile cv/main.typ me.pdf
+typst compile --ppi 200 cv/main.typ docs/preview.png
 ```
