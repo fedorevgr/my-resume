@@ -20,7 +20,6 @@
 #let header-gutter = 12pt
 #let ink-color = rgb("#111111")
 #let frame-color = rgb("#333333")
-#let todo-color = rgb("#b71c1c")
 
 #set document(
   title: "Евграфов Фёдор — Backend Developer",
@@ -52,8 +51,6 @@
 
 #show link: it => text(fill: ink-color, it)
 
-#let todo(body) = text(fill: todo-color, weight: "bold")[[TODO: #body]]
-
 #let section(title) = {
   v(section-gap-above, weak: true)
   block(breakable: false, width: 100%)[
@@ -82,16 +79,26 @@
   v(entry-gap, weak: true)
 }
 
+#let sub-entry(subtitle, dates, body) = {
+  pad(left: entry-indent)[
+    #block(breakable: false, width: 100%)[
+      #emph(subtitle) #h(1fr) #emph(dates)
+    ]
+    #if body != none {
+      v(2pt)
+      body
+    }
+  ]
+  v(entry-gap, weak: true)
+}
+
 #let project-entry(name, repo-url, stack, body) = {
   pad(left: entry-indent)[
     #block(breakable: false, width: 100%)[
       #strong(name)
-      #h(0.25em) | #h(0.25em)
-      #if repo-url != none {
-        underline(link(repo-url)[GitHub])
-      } else {
-        todo[GitHub]
-      }
+      #if repo-url != none [
+        #h(0.25em) | #h(0.25em) #underline(link(repo-url)[GitHub]) (private)
+      ]
       #h(0.25em) | #h(0.25em)
       #emph(stack)
     ]
@@ -120,14 +127,13 @@
   [
     #text(size: name-font-size)[#smallcaps[Евграфов Фёдор]]
     #v(-0.2em)
-    #text(size: role-font-size, weight: "bold")[Backend Developer (Java / Kotlin / Rust)]
+    #text(size: role-font-size, weight: "bold")[Backend Developer (Java / Kotlin / Rust / Python)]
     #v(0.25em)
     #text(size: meta-font-size)[
-      Москва · Офис, гибрид или удалённо · #todo[занятость, например 40 часов в неделю]
+      Москва · Офис, гибрид или удалённо
     ]
     #v(0.1em)
     #text(size: meta-font-size)[
-      #todo[телефон] |
       #link("mailto:lpacwms3000@gmail.com")[lpacwms3000\@gmail.com] |
       #link("mailto:lpacwms3000@mail.ru")[lpacwms3000\@mail.ru] |
       #link("https://github.com/fedorevgr")[GitHub] |
@@ -163,7 +169,7 @@
 #entry(
   [Backend Академия Т-Банка],
   [Разработка на языке Java],
-  [#todo[Август 2025 — Июнь 2026]],
+  [Август 2025 — Январь 2027],
   none,
 )
 
@@ -174,26 +180,33 @@
   [Специалист по внедрению ПО / Backend Java],
   [Август 2025 — настоящее время],
   bullets(
+    [Взаимодействовал с заказчиком при внедрении ПО: сбор требований, составление технических заданий, интеграция и сопровождение проекта.],
     [Разработал веб-приложение анализа уклонов маршрутов карьерных самосвалов на Java и Spring Boot (Spring Data JPA, H2, Thymeleaf, Plotly): парсинг телеметрии GPX и VBO, фильтрация шумов (фильтр Калмана и векторный фильтр), расчёт скорости и уклонов, авторазметка сегментов, рендеринг карт-тайлов и локальное хранилище вложений с SHA3-256 адресацией.],
-    [Проводил интеграцию программного обеспечения и взаимодействие с заказчиком: #todo[добавить 1–2 конкретные задачи или результата по внедрению].],
+  ),
+)
+
+#sub-entry(
+  [QA / Java-разработчик],
+  [Февраль — Май 2024],
+  bullets(
+    [Тестировал систему учёта оборудования горнодобывающей промышленности (unit-, интеграционное и BDD-тестирование) и разрабатывал вспомогательные сервисы на Java.],
   ),
 )
 
 #entry(
   [Qoollo],
   [Backend Rust (летняя практика)],
-  [Июль 2025],
+  [Июнь — Август 2025],
   bullets(
     [Разработал высоконагруженный сервис регистрации нарушений СИМ на Rust (Tokio, Tonic gRPC / gRPC-stream, ClickHouse, MinIO, Docker): асинхронный приём потоковых событий с синхронизацией доступа и согласованным сохранением метаданных и изображений.],
   ),
 )
 
-#entry(
-  [#todo[Компания или «Проектная работа»]],
-  [QA / Java-разработчик],
-  [#todo[Месяц ГГГГ — Месяц ГГГГ]],
+#sub-entry(
+  [Python / ML (летняя практика)],
+  [Июнь — Август 2024],
   bullets(
-    [Тестировал систему учёта оборудования горнодобывающей промышленности и разрабатывал вспомогательные сервисы на Java (#todo[уточнить конкретные задачи и инструменты тестирования]).],
+    [Разработал модуль семантического анализа текстов встреч на Python (Hugging Face, токенизаторы, BERT-подобные модели, Jupyter Notebook): извлечение ключевых элементов контекста (места, время, участники, темы) и предсказание эмоциональной окраски встречи.],
   ),
 )
 
@@ -202,15 +215,15 @@
 #project-entry(
   [LinkTracker],
   none,
-  [Java, Spring Boot 4, PostgreSQL, Apache Kafka, Valkey, Spring gRPC, Spring AI, Prometheus, Grafana, OpenTelemetry, Docker Compose],
+  [Java, Spring Boot 4, PostgreSQL, Apache Kafka (Avro), Valkey, Spring gRPC, LM Studio, k6, Prometheus, Grafana, OpenTelemetry, Docker Compose],
   bullets(
-    [Разработал многомодульный сервис отслеживания обновлений внешних ссылок (bot, scrapper, ai-agent) с Telegram-ботом и интеграцией Spring AI. Настроил асинхронный обмен событиями через Apache Kafka (Schema Registry), кеширование в Valkey (single/cluster), хранение в PostgreSQL, тесты с WireMock (HTTP и gRPC) и сбор RED- и бизнес-метрик в Prometheus, Grafana и OpenTelemetry.],
+    [Разработал многомодульный сервис отслеживания обновлений ссылок (bot, scrapper, ai-agent; семестровый проект Backend Академии Т-Банка) с Telegram-ботом и AI-агентами на базе LM Studio. Настроил обмен событиями через Apache Kafka (Avro, Schema Registry), кеширование в Valkey (single/cluster), хранение в PostgreSQL, тесты WireMock (HTTP/gRPC), нагрузочное тестирование в k6 и сбор метрик в Prometheus, Grafana и OpenTelemetry.],
   ),
 )
 
 #project-entry(
   [MAS-Overseer],
-  none,
+  "https://github.com/fedorevgr/MAS-Watchdog",
   [Kotlin, Spring Boot, Python, PostgreSQL, Liquibase, Redis Pub/Sub, OpenTelemetry, Testcontainers, Docker],
   bullets(
     [Разработал распределённую систему мониторинга и исполнения задач мультиагентной системы (бэкенд на Kotlin / Spring Boot и агенты-воркеры на Python). Спроектировал OLTP-схему в 3НФ с миграциями Liquibase, координацию агентов через топики Redis Pub/Sub, CLI-управление на Spring Shell, экспорт метрик и трассировок в Prometheus / OpenTelemetry и интеграционные тесты на Testcontainers.],
@@ -222,7 +235,7 @@
   "https://github.com/fedorevgr/reinforcement-sydnye-sweetnie",
   [Python, PyTorch, CatBoost, Polars, Optuna, MLflow],
   bullets(
-    [Разработал офлайн-стратегию выбора торговых действий на высокочастотных микроструктурных данных криптовалютного рынка (сетка 200 мс) под ограничения песочницы 1 vCPU и 16 ГБ RAM. Обучил 2-слойную ValueGRU (56 тыс. параметров, 229 КБ) для оценки преимуществ Беллмана (DP) и бейзлайн на CatBoost с подбором гиперпараметров в Optuna и трекингом в MLflow; на локальной валидации получено +262.40 bps (89.7% win rate), скор на платформе 1315.86 (#todo[итоговое место, если нужно]).],
+    [Разработал офлайн-стратегию выбора торговых действий на высокочастотных микроструктурных данных криптовалютного рынка (сетка 200 мс) под ограничения песочницы 1 vCPU и 16 ГБ RAM. Обучил 2-слойную ValueGRU (56 тыс. параметров, 229 КБ) для оценки преимуществ Беллмана (DP) и бейзлайн на CatBoost с подбором гиперпараметров в Optuna и трекингом в MLflow; на локальной валидации получено +262.40 bps (89.7% win rate), скор на платформе 1315.86.],
   ),
 )
 
@@ -243,9 +256,9 @@
 
   *Фреймворки и библиотеки:* Spring Boot, Spring Data JPA, Spring gRPC, Tokio, Tonic, PyTorch, CatBoost, Polars
 
-  *Хранилища и очереди:* PostgreSQL, ClickHouse, Redis / Valkey, Apache Kafka, MinIO, H2
+  *Хранилища и очереди:* PostgreSQL, ClickHouse, Redis / Valkey, Apache Kafka (Avro), MinIO, H2
 
-  *Инфраструктура и инструменты:* Docker, Git, Linux, Liquibase, Testcontainers, Prometheus, Grafana, OpenTelemetry, Optuna, MLflow
+  *Инфраструктура и инструменты:* Docker, Git, Linux, Liquibase, Testcontainers, k6, Prometheus, Grafana, OpenTelemetry, Optuna, MLflow
 
   *Иностранные языки:* Английский (C1, TOEFL iBT 100/120, 5.0/6), Немецкий (A2/B1)
 ]
